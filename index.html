@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Raíz</title>
+<style>
+  /* ======== ESTILOS GENERALES ======== */
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+  }
+
+  .container {
+    width: 80%;
+    margin: 0 auto;
+    background-color: #d0d7ef;
+    border-left: 20px solid #fce236;
+    border-right: 20px solid #fce236;
+    padding: 20px;
+  }
+
+  h1, h2 {
+    text-align: center;
+    color: #000;
+  }
+
+  .section {
+    margin-bottom: 60px;
+    background: #d0d7ef;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  /* ======== ENCABEZADO ======== */
+  header {
+    background-color: #b40000;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-buttons button {
+    background-color: #d0d7ef;
+    border: 2px solid #b40000;
+    color: #000;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .nav-buttons button:hover {
+    background-color: #b40000;
+    color: white;
+  }
+
+  /* ======== SECCIONES ======== */
+  .section-title {
+    background-color: #b40000;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-weight: bold;
+    font-size: 1.3em;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .text-block {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    line-height: 1.6;
+  }
+
+  /* ======== IMÁGENES ======== */
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .img-grid img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .img-grid img:hover {
+    transform: scale(1.05);
+  }
+
+  /* ======== LIGHTBOX ======== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 5px solid white;
+    border-radius: 10px;
+  }
+
+  .lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+  }
+
+  /* ======== RESPONSIVE ======== */
+  @media (max-width: 1024px) {
+    .container {
+      width: 95%;
+      border-left: 15px solid #fce236;
+      border-right: 15px solid #fce236;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+    .section {
+      padding: 15px;
+    }
+    .img-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>PORTAL RAÍZ</h1>
+      <div class="nav-buttons">
+        <button onclick="scrollToSection('revelados')">Revelados</button>
+        <button onclick="scrollToSection('individualidad')">Individualidad</button>
+        <button onclick="scrollToSection('al-limite')">Al Límite</button>
+      </div>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section class="section" id="portal">
+      <div class="text-block">
+        <p style="font-size: 25px;">
+          Bienvenidos a portal Raíz, mi portafolio web como productor multimedia hecho por mi, antes de empezar quisiera agradecerte por tomarte el tiempo de revisar mi trabajo, siempre es algo que se valora muchisimo.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ANDY LAROY -->
+    <section class="section">
+      <div class="section-title">“ANDY LAROY”</div>
+      <div class="img-grid">
+        <img src="sesionesdefotos/photo.jpg" alt="Imagen 1">
+        <img src="sesionesdefotos/heic.jpg" alt="Imagen 2">
+        <img src="sesionesdefotos/lovely.jpg" alt="Imagen 3">
+        <img src="sesionesdefotos/elfinde.jpg" alt="Imagen 4">
+      </div>
+      <br>
+      <div class="text-block">
+        <p style="font-size: 25px;">
+            Andy Laroy... Soy yo, mi nombre es Johan Fernández, actualmente tengo 20 años y estoy por terminar produccion multimedia; para hablarles sobre mi quisiera dejarles un pequeño video de muestra, una clase de trailer de lo que soy.
+            Soy una persona muy alegre que le gusta ver las cosas desde diferentes puntos de vista, me fascina trabajar con conceptos abstractos o ironicos,  me desenvuelvo muy bien en casi cualquier aspecto incluyendo manejo de cámara, ilustración, edición, escritura de guión, etc. Actualmente estoy trabajando en varios proyectos y me gustaría mostrarles algunos trabajos que he hecho.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SESIÓN DE FOTOS -->
+    <section class="section">
+      <div class="section-title">“SESIÓN DE FOTOS”</div>
+      <div class="img-grid">
+        <img src="sesionesdefotos/suqubo.jpg" alt="Foto 1">
+        <img src="sesionesdefotos/wild innocence.jpg" alt="Foto 2">
+        <img src="sesionesdefotos/ecco.jpg" alt="Foto 3">
+      </div>
+      <br>
+      <div class="text-block">
+        <p style="font-size: 25px;">
+            Practica de esquema de luces sumado a algunas ediciones fotograficas, de izquierda a derecha tenemos un poster hecho por mi del personaje sukuna de jujutsu kaisen, la foto fue tomada por mi compañero Alan Galindo, la edición vino por mi cuenta como un ejercicio de edición, la siguiente es una fotografía tomada por mi a mi compañero Alan, en esta quise hacer alución a una pelicula de terror, aunque no soy muy fan de estas ultimas escribí un guión que no vio luz verde sonbre este personaje que caracteriza mi compañero, la última fotografía es de mi compañero Alejandro y tomada por mi compañera Mariana, esta aligual que la priemra fue mas una practica de edición y asu vez participe activamente en la iluminación detras de camaras de esta última fotografía.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN REVELADOS -->
+    <section class="section" id="revelados">
+      <div class="section-title">REVELADOS</div>
+      <div class="img-grid">
+        <img src="sesionesdefotos/desolado.jpg" alt="Revelado 1">
+        <img src="sesionesdefotos/redman.jpg" alt="Revelado 1">
+        <img src="sesionesdefotos/raini.jpg" alt="Revelado 2">
+    </div>
+    <br>
+      <div class="text-block">
+        <p style="font-size: 25px;">
+            Los ejercicios de revelar fotografías me ha cautivado mucho ultimamente,precisamente por lo utíl que resulta para el día a día con cualquier edición simple de algunas fotos, o con algo mas elaborado que transmita. Fuí fotografo de 4 de estas 6 fotos, pero la edición en lightroom vino por mi cuenta para cada una, siento que cada imagen habla conmigo a la hora de edditarlas, cada una merece un trato especial  y un enfoque diferente que transmita una emoción cambiante.
+        </p>
+      </div>
+       <br>
+    <div class="img-grid">
+        <img src="sesionesdefotos/cartago.jpg" alt="Revelado 1">
+        <img src="individualidad/67.jpg" alt="Revelado 2">
+        <img src="sesionesdefotos/car.jpg" alt="Revelado 2">
+    </div>
+    </section>
+
+    <!-- SECCIÓN INDIVIDUALIDAD -->
+    <section class="section" id="individualidad">
+      <div class="section-title">INDIVIDUALIDAD</div>
+      <div class="img-grid">
+        <img src="individualidad/4.jpg" alt="Individualidad 1">
+        <img src="individualidad/storuno.jpg" alt="Individualidad 2">
+        <img src="individualidad/storedos.jpg" alt="Individualidad 1">
+        <img src="individualidad/storfinal.jpg" alt="Individualidad 2">
+      </div>
+      <br>
+      <div class="text-block">
+        <p style="font-size: 25px;">
+            En este proyecto llamado "individualidad" fui asignado como director y fuí encargado tanto de esrcibir el guión como de realizar algunos storyboards para asegurar que los planos fuesen los correctos en cada momento, disfrute mucho todo este proceso, tengo mucha quimica con los audiovisuales de cualquier tipo y en cualquiera de sus fases, y aquí esta bastante ejemplificado, pre producción encargandome de dictar los encuadres y angulos, en producción me encargué de que los actores se sintieran comodos y cumplieran con su rol en la historia, y en post producción me dediqué a finalizar mi propia vision del proyecto,asu vez adjunte algunas fotografías tomadaspor mi compañera Paula Buitrago quien se encargo del making off. </p>
+      </div>
+      <br>
+      <div class="img-grid">
+        <img src="individualidad/6.jpg" alt="Individualidad 1">
+        <img src="individualidad/7.jpg" alt="Individualidad 2">
+        <img src="individualidad/8.jpg" alt="Individualidad 1">
+        <img src="individualidad/3.jpg" alt="Individualidad 2">
+    </div>
+    </section>
+    <section>
+    <div class="video-container" style="text-align: center;">
+   <video src="individualidad/individualisimo.mp4" style="width: 560px; height: 315px;" controls ></video>
+    </div>
+    </section>
+
+    <!-- SECCIÓN AL LÍMITE -->
+    <section class="section" id="al-limite">
+      <div class="section-title">AL LÍMITE</div>
+      <div class="img-grid">
+        <img src="allimite/01.jpg" alt="Al Límite 1">
+        <img src="allimite/05.jpg" alt="Al Límite 2">
+      </div>
+      <br>
+        <div class="img-grid">
+        <img src="allimite/03.jpg" alt="Al Límite 1">
+        <img src="allimite/099.jpg" alt="Al Límite 2">
+      </div>
+      <br>
+        <div class="img-grid">
+        <img src="allimite/02.jpg" alt="Al Límite 1">
+        <img src="allimite/04.jpg" alt="Al Límite 2">
+      </div>
+      <br>
+      <div class="img-grid">
+        <img src="allimite/06.jpg" alt="Al Límite 1">
+        <img src="allimite/07.jpg" alt="Al Límite 2">
+      </div>
+      <br>
+      <div class="text-block">
+        <p style="font-size: 25px;">
+           Por último pero no menos importante esta el proyecto que tengo entre manos en estosmomentos, "al limite" es una campaña de concientización acerca de las cosas a las que les damos el poder de manejar nuestra vida, para ello creamos algunos personajes para hablar abiertamente de adicciones y excesos, aquí tenemos a Millie, un personaje creado por mi, a su proceso de desarrollo,también tenemos algunas viñetas de historias sueltas del resto de personajes que incluiremos en nuestra historia, soy el guionista en este proyectoymi forma de trabajar no es simple escritura sosa, me gusta guiarme y guiar a mis compañeros ilustradores con sotry lines ilustrados con bocetoso storyboards para trabajar. Para la campaña usaremostambién animaciones e historias que desenvocaran en el piloto de nuestra mini serie, no se la vayan a perder,viene con todo. 
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======== LIGHTBOX PREVISUALIZACIÓN ======== -->
+  <div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Previsualización">
+  </div>
+
+  <script>
+    // ======== SCROLL A SECCIONES ========
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ======== LIGHTBOX ========
+    const images = document.querySelectorAll('.img-grid img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    // Cerrar al hacer clic fuera de la imagen
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
